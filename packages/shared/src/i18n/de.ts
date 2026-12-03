@@ -1474,6 +1474,7 @@ export const de = {
       "edit": "Farben bearbeiten",
       "import": "Importieren",
       "export": "Exportieren",
+      "exportManifest": "Design-Paket exportieren",
       "reset": "Standard wiederherstellen",
       "name": "Designname",
       "background": "Hintergrund",
@@ -1590,6 +1591,8 @@ export const de = {
       "version": "Version",
       "source": "Quelle",
       "installedAt": "Installiert",
+      "downloads": "Downloads",
+      "updatedAt": "Aktualisiert",
       "author": "Autor",
       "category": "Kategorie",
       "networkHosts": "Deklarierte Websites (Legacy-Metadaten)"
@@ -1645,7 +1648,16 @@ export const de = {
       "noMatches": "Keine passenden Plugins gefunden.",
       "installed": "Installiert",
       "official": "Offiziell",
-      "installFromUrl": "Über URL installieren"
+      "installFromUrl": "Über URL installieren",
+      "downloadsCount": "{{count}} Downloads",
+      "updatedRelative": "Aktualisiert {{time}}",
+      "updatedJustNow": "Gerade aktualisiert",
+      "sortLabel": "Plugins sortieren",
+      "sort": {
+        "default": "Standard",
+        "downloads": "Meiste Downloads",
+        "updated": "Zuletzt aktualisiert"
+      }
     },
     "toolbar": {
       "open": "Plugins",

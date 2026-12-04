@@ -191,8 +191,6 @@ export const PluginCatalogCard = ({
             ))}
           </div>
         </div>
-      ) : extension?.error ? (
-        <div className="mt-2 line-clamp-2 text-xs leading-5 text-rose-600">{extension.error}</div>
       ) : null}
 
       {revocation ? (

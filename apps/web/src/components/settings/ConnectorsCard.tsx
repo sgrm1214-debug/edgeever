@@ -111,42 +111,6 @@ type ConnectorFeedbackState =
     binding: ConnectorBindingSummary;
   };
 
-type ConnectorFeedbackState =
-  | { kind: "notice"; tone: "success" | "error" | "info"; text: string }
-  | {
-    kind: "running";
-    connector: ConnectorRecordSummary;
-    binding: ConnectorBindingSummary;
-    isInitialSync: boolean;
-    pullOnly: boolean;
-  }
-  | {
-    kind: "sync-result";
-    connector: ConnectorRecordSummary;
-    binding: ConnectorBindingSummary;
-    outcome: ConnectorSyncOutcome;
-    isInitialSync: boolean;
-    pullOnly: boolean;
-  }
-  | {
-    kind: "sync-error";
-    connector: ConnectorRecordSummary;
-    binding: ConnectorBindingSummary;
-    message: string;
-    isInitialSync: boolean;
-    pullOnly: boolean;
-  }
-  | {
-    kind: "desktop-pending";
-    connector: ConnectorRecordSummary;
-    binding?: ConnectorBindingSummary;
-  }
-  | {
-    kind: "push-skipped";
-    connector: ConnectorRecordSummary;
-    binding: ConnectorBindingSummary;
-  };
-
 const SCHEDULE_PRESETS = [
   { value: "", labelKey: "connectors.schedule.manual" },
   { value: "*/15 * * * *", labelKey: "connectors.schedule.every15m" },

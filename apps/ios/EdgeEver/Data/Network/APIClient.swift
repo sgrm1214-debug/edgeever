@@ -1,5 +1,4 @@
 import Foundation
-import UniformTypeIdentifiers
 
 actor APIClient {
     private(set) var baseURL: URL

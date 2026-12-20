@@ -89,6 +89,12 @@ Publiczne demo resetuje się codziennie o 3:00 czasu chińskiego (UTC+8) i przyw
 
 Wszechstronny obszar roboczy łączący zbieranie inspiracji, głębokie tworzenie i gromadzenie wiedzy (👉 **[Zobacz wszystkie 20 scenariuszy ze zrzutami ekranu](../best-practices.md)**):
 
+<p align="center">
+  <img src="../../assets/readme/edgeever-table-hero-en.png" alt="Podgląd wielowymiarowej tabeli EdgeEver" width="800" />
+  <br />
+  <sub><em>Utworzono bezpośrednio w natywnej wielowymiarowej tabeli EdgeEver: 6 widoków (Tabela, Galeria, Tablica, Lista, Kalendarz, Wykres), formuły i automatyzacje, notatki wiersza oraz publiczne formularze bez logowania — gotowe do prowadzenia projektów, kalendarzy treści i własnych baz danych.</em></sub>
+</p>
+
 | Moduł | Kluczowe możliwości i funkcje |
 | :--- | :--- |
 | **Pisanie, porządkowanie i wyszukiwanie** | • **Imersyjny edytor dwutrybowy**: Układ 3 paneli z regulowaną szerokością, gotowe szerokości strony i powiększenie w trybie skupienia oraz edycja wielu okien na desktopie; natychmiastowe przełączanie między WYSIWYG a Markdownem, galeria szablonów, wzory matematyczne i chemiczne, zwijane bloki kodu, scalanie/dzielenie komórek tabel i bezpośrednie wklejanie tabel z Excela/WPS, wyszukiwanie i zamiana z regex, zapamiętywanie zwijania konspektu oraz historia zmian<br>• **Osadzone bloki multimedialne i własna typografia**: Wstawiaj bloki tablicy Excalidraw, karty zakładek zewnętrznych, karty odnośników do notatek z kotwicami nagłówków i sprawdzaniem poprawności oraz wbudowane odtwarzanie Bilibili / YouTube / bezpośrednich filmów; dostosuj okładki, nawigację po rozdziałach, palety kolorów, ramki Polaroid i odstępy dla notatnika lub notatki<br>• **Nieskończona hierarchia i inteligentne wyszukiwanie**: Drzewa folderów bez limitu głębokości, tagi, domyślny notatnik startowy, ukrywanie wybranych notatników z „Wszystkich notatek” per konto, sortowanie przeciąganiem, grupowe łączenie/przenoszenie i synchronizacja URL obszaru roboczego, w połączeniu z segmentacją języka chińskiego, wyszukiwaniem pełnotekstowym na serwerze i kopiach offline oraz filtrami historii<br>• **Duże załączniki i natywna edycja z autozapisem**: Podgląd PDF i Word w notatce, natywne odtwarzanie wideo na urządzeniach mobilnych z QuickLook / otwieraniem w zewnętrznych aplikacjach, grupowe czyszczenie załączników oraz automatyczny zapis zmian przy edycji w aplikacjach desktopowych; inteligentna kompresja obrazów po stronie klienta (zachowująca ostrość długich zrzutów) i wznawiane przesyłanie w częściach po 5 MiB do 1 GiB |
@@ -326,6 +332,10 @@ Rdzeń EdgeEver i możliwości samodzielnego hostingu **na zawsze pozostaną dar
 
 - [Wesprzyj EdgeEver](../sponsor.md) — dobrowolne wpłaty przez WeChat Pay lub Alipay.
 - [Sponsorzy i partnerzy](../partners.md) — wsparcie infrastruktury, narzędzi, usług i współpracy ze społecznością.
+
+### Płatne konsultacje techniczne 1 na 1 (opcjonalne)
+
+Standardowe zgłoszenia błędów, propozycje funkcji oraz ogólne pytania dotyczące wdrożenia prosimy najpierw zgłaszać w [GitHub Issues](https://github.com/tianma-if/edgeever/issues). Jeśli Ty lub Twój zespół potrzebujecie **dedykowanego wsparcia technicznego 1 na 1** (np. w zakresie architektury wdrożeń prywatnych/zespołowych, migracji dużych zbiorów danych, integracji przepływów pracy MCP / AI albo doradztwa przy tworzeniu wtyczek i dalszym rozwoju), możesz umówić płatne konsultacje techniczne z autorem w stawce **500 CNY / godz.** (po uzgodnieniu terminu, bez realizacji i dostawy dedykowanego kodu). Aby zarezerwować termin, dodaj konto WeChat `m1245207870` (z dopiskiem „Technical Consulting”) lub napisz na adres [yingwaizhiying@gmail.com](mailto:yingwaizhiying@gmail.com), opisując swój kontekst i potrzeby.
 
 ## Podziękowania
 

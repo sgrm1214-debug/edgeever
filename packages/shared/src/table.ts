@@ -44,8 +44,6 @@ import {
   type TableViewColumn,
   type TableViewFilter,
 } from "./table-view";
-import { eligibleSummaryTypesForField, isTableSummaryType } from "./table-summary";
-import { isGroupableTableFieldType } from "./table-group";
 
 export * from "./table-history";
 export * from "./table-formula";

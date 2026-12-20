@@ -89,6 +89,12 @@ The public demo resets every day at 3:00 AM (China Standard Time) and restores s
 
 An all-in-one workspace connecting inspiration capture, deep creation, and knowledge compounding (👉 **[Explore 20 step-by-step showcases with screenshots](docs/best-practices.md)**):
 
+<p align="center">
+  <img src="assets/readme/edgeever-table-hero-en.png" alt="EdgeEver Multi-Dimensional Table Core Capabilities Preview" width="800" />
+  <br />
+  <sub><em>Built directly with EdgeEver's native multi-dimensional table: 6 views (Grid, Gallery, Board, List, Calendar, Chart), formulas &amp; automations, row notes, and login-free public forms — ready for project tracking, content pipelines, CRM/ledgers, and personal databases.</em></sub>
+</p>
+
 | Module | Core Capabilities & Features |
 | :--- | :--- |
 | **Writing, Organizing & Search** | • **Immersive Dual-Mode Editor**: Resizable 3-pane workspace, focus-mode page width presets & zoom, and multi-window note editing on desktop; instant toggle between rich-text WYSIWYG and Markdown, built-in template gallery, math & chemical formulas, collapsible code blocks, table cell merge/split & native Excel/WPS table paste, regex find & replace, persistent outline folding, and revision history<br>• **Rich Embedded Blocks & Custom Typography**: Embed Excalidraw whiteboard blocks, external bookmark cards, internal note reference cards with heading anchors & validity checks, and Bilibili / YouTube / direct video playback directly inside notes; customize covers, chapter navigation, prose palettes, Polaroid frames, and spacing per notebook or note<br>• **Infinite Hierarchy & Smart Search**: Unlimited-depth folder trees, tags, default startup notebook, per-account exclusion of notebooks from All Notes, drag-and-drop sorting, batch merging/moving, and workspace URL sync, paired with Chinese word segmentation, relaxed full-text search across server and offline mirrors, and historical filters<br>• **Large Attachment Management & Native Edit Writeback**: Inline PDF & Word preview, native in-app video playback on mobile with QuickLook / Open-With external apps, batch attachment cleanup, and automatic writeback when editing attachments in native desktop apps; smart client-side image compression (preserving long-screenshot clarity) and 5 MiB resumable multipart uploads up to 1 GiB |
@@ -325,6 +331,10 @@ EdgeEver's core software and self-hosting capabilities will **always remain free
 
 - [Support EdgeEver](docs/sponsor.md) — Voluntary donation via WeChat Pay or Alipay
 - [Sponsors & Partners](docs/partners.md) — Support infrastructure, developer tools, services, or community collaboration
+
+### Paid 1-on-1 Technical Consulting (Optional)
+
+For routine bug reports, feature requests, and general deployment questions, please use [GitHub Issues](https://github.com/tianma-if/edgeever/issues) first. If you or your team need **dedicated 1-on-1 technical support** (such as private/team deployment architecture, large-scale data migration, MCP / AI workflow integration, or plugin and secondary development guidance), you can book paid technical consulting with the author at **CNY 500 / hour** (by appointment, excluding custom code development delivery). To book, add WeChat `m1245207870` (with the note "Technical Consulting") or email [yingwaizhiying@gmail.com](mailto:yingwaizhiying@gmail.com) with your background and requirements.
 
 ## Acknowledgements
 

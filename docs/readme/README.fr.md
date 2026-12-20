@@ -91,6 +91,12 @@ La démo publique est réinitialisée automatiquement chaque jour à 3h00 (heure
 
 Un espace de travail tout-en-un reliant la capture d'inspiration, la création approfondie et la capitalisation des connaissances (👉 **[Découvrez 20 cas pratiques détaillés avec captures d'écran](../best-practices.md)**) :
 
+<p align="center">
+  <img src="../../assets/readme/edgeever-table-hero-en.png" alt="Aperçu du tableau multidimensionnel d'EdgeEver" width="800" />
+  <br />
+  <sub><em>Conçu directement avec le tableau multidimensionnel natif d'EdgeEver : 6 vues (Grille, Galerie, Kanban, Liste, Calendrier, Graphique), formules et automatisations, notes par ligne et formulaires publics sans connexion — idéal pour le suivi de projets, les calendriers éditoriaux et les bases de données personnelles.</em></sub>
+</p>
+
 | Module | Capacités et fonctionnalités clés |
 | :--- | :--- |
 | **Écriture, classement et recherche** | • **Éditeur immersif double mode** : Espace ajustable à 3 volets, préréglages de largeur de page et zoom en mode concentration, édition multi-fenêtres sur ordinateur ; bascule instantanée entre WYSIWYG et Markdown, galerie de modèles, formules mathématiques et chimiques, blocs de code pliables, fusion/scission de cellules et collage direct de tableaux Excel/WPS, recherche/remplacement par regex, mémorisation du pliage du plan et historique des révisions<br>• **Blocs multimédias intégrés et typographie personnalisée** : Intégrez des blocs tableau blanc Excalidraw, des cartes de signets externes, des cartes de référence vers des notes internes avec ancres de titre et vérification de validité, ainsi que la lecture intégrée de Bilibili / YouTube / vidéos directes ; personnalisez couvertures, navigation par chapitres, palettes de couleurs, cadres Polaroid et espacement par carnet ou par note<br>• **Hiérarchie infinie et recherche intelligente** : Arborescence sans limite, étiquettes, carnet de démarrage par défaut, masquage de carnets sélectionnés dans « Toutes les notes » par compte, tri par glisser-déposer, fusion/déplacement par lot et synchronisation d'URL de l'espace de travail, avec segmentation chinoise, recherche plein texte souple sur le serveur et les miroirs hors ligne et filtres historiques<br>• **Gestion des pièces jointes volumineuses et réenregistrement natif** : Aperçu intégré PDF / Word, lecture vidéo native dans les apps mobiles avec QuickLook / ouverture dans une app externe, nettoyage par lot des pièces jointes et réenregistrement automatique à l'édition dans vos apps de bureau natives ; compression d'images intelligente côté client (préservant la netteté des captures longues) et téléversement multiparts reprenable de 5 Mio jusqu'à 1 Gio |
@@ -328,6 +334,10 @@ Le cœur logiciel d'EdgeEver et ses capacités d'auto-hébergement **resteront t
 
 - [Soutenir EdgeEver](../sponsor.md) — Don volontaire via WeChat Pay ou Alipay
 - [Parrains et partenaires](../partners.md) — Soutien en infrastructure, outils de développement, services ou partenariats communautaires
+
+### Conseil technique individuel payant (optionnel)
+
+Pour les signalements de bugs courants, demandes de fonctionnalités et questions générales de déploiement, veuillez d'abord utiliser [GitHub Issues](https://github.com/tianma-if/edgeever/issues). Si vous ou votre équipe avez besoin d'un **accompagnement technique dédié en 1-to-1** (architecture de déploiement privé ou en équipe, migration de données à grande échelle, intégration de workflows MCP / IA, ou conseil sur les plugins et le développement personnalisé), vous pouvez réserver une séance de conseil technique payant avec l'auteur au tarif de **500 CNY / heure** (sur rendez-vous selon disponibilité, hors livraison de développement de code sur mesure). Pour réserver, ajoutez le compte WeChat `m1245207870` (avec la mention « Technical Consulting ») ou envoyez un e-mail à [yingwaizhiying@gmail.com](mailto:yingwaizhiying@gmail.com) en précisant votre contexte et vos besoins.
 
 ## Remerciements
 

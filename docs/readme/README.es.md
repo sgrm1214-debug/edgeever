@@ -91,6 +91,12 @@ La demostración pública se restablece todos los días a las 3:00 AM (hora est�
 
 Un espacio de trabajo integral que conecta la captura de inspiración, la creación profunda y la consolidación del conocimiento (👉 **[Explora 20 casos prácticos paso a paso con capturas de pantalla](../best-practices.md)**):
 
+<p align="center">
+  <img src="../../assets/readme/edgeever-table-hero-en.png" alt="Vista previa de tabla multidimensional de EdgeEver" width="800" />
+  <br />
+  <sub><em>Creada directamente con la tabla multidimensional nativa de EdgeEver: 6 vistas (Tabla, Galería, Tablero, Lista, Calendario y Gráfico), fórmulas y automatizaciones, notas por fila y formularios públicos sin inicio de sesión — lista para gestión de proyectos, calendarios editoriales, registros y bases personales.</em></sub>
+</p>
+
 | Módulo | Capacidades y funciones principales |
 | :--- | :--- |
 | **Escritura, organización y búsqueda** | • **Editor inmersivo de doble modo**: Espacio ajustable de 3 paneles, ajustes predefinidos de ancho y zoom en modo enfoque y edición multiventana en escritorio; alternancia instantánea entre WYSIWYG y Markdown, galería de plantillas, fórmulas matemáticas y químicas, bloques de código plegables, combinación/división de celdas y pegado directo de tablas de Excel/WPS, búsqueda y reemplazo con regex, plegado persistente del esquema e historial de versiones<br>• **Bloques multimedia incrustados y tipografía personalizada**: Inserta bloques de pizarra Excalidraw, tarjetas de marcadores externos, tarjetas de referencia a notas internas con anclas de encabezado y validación, y reproducción integrada de Bilibili / YouTube / vídeos directos; personaliza portadas, navegación por capítulos, paletas de texto, marcos Polaroid y espaciado por cuaderno o nota<br>• **Jerarquía infinita y búsqueda inteligente**: Árboles de carpetas sin límite, etiquetas, cuaderno inicial predeterminado, exclusión por cuenta de cuadernos en «Todas las notas», ordenación por arrastrar y soltar, combinación/movimiento por lotes y sincronización de URL del espacio de trabajo, junto con segmentación china, búsqueda flexible en servidor y réplicas sin conexión y filtros históricos<br>• **Gestión de grandes adjuntos y retorno automático**: Vista previa integrada de PDF y Word, reproducción nativa de vídeos en móvil con QuickLook / abrir en apps externas, limpieza por lotes de adjuntos y guardado automático al editar en apps nativas de escritorio; compresión inteligente de imágenes (preservando la nitidez de capturas largas) y subidas multiparte reanudables de 5 MiB hasta 1 GiB |
@@ -327,6 +333,10 @@ El núcleo de EdgeEver y sus capacidades de autoalojamiento **seguirán siendo s
 
 - [Apoyar a EdgeEver](../sponsor.md) — Donación voluntaria mediante WeChat Pay o Alipay
 - [Patrocinadores y colaboradores](../partners.md) — Apoyo en infraestructura, herramientas de desarrollo, servicios o colaboración comunitaria
+
+### Consultoría técnica 1 a 1 de pago (opcional)
+
+Para informes de errores habituales, solicitudes de funciones y dudas generales de despliegue, utiliza primero [GitHub Issues](https://github.com/tianma-if/edgeever/issues). Si tú o tu equipo necesitáis **soporte técnico dedicado 1 a 1** (como arquitectura de despliegue privado o en equipo, migración de datos a gran escala, integración de flujos de trabajo MCP / IA, o asesoramiento sobre plugins y desarrollo a medida), puedes reservar una consultoría técnica de pago con el autor por **500 CNY / hora** (con cita previa según disponibilidad; no incluye la entrega de desarrollo de código a medida). Para reservar, añade el WeChat `m1245207870` (con la nota «Technical Consulting») o envía un correo a [yingwaizhiying@gmail.com](mailto:yingwaizhiying@gmail.com) explicando tu contexto y necesidades.
 
 ## Agradecimientos
 

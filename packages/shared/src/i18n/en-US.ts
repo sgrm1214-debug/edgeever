@@ -2242,6 +2242,19 @@ export const enUS = {
   },
   accountInfo: {
     title: "Current account",
+    cloudService: "Managed service",
+    cloudBilling: "Plan & billing",
+    cloudUpgrade: "Choose plan",
+    cloudTrial: "Trial",
+    cloudTierBadge: {
+      trial: "Trial",
+      free: "Free",
+    },
+    cloudPlans: {
+      free: "Free",
+      pro: "Pro",
+      ultra: "Ultra",
+    },
   },
   systemInfo: {
     title: "System info",
@@ -2283,6 +2296,7 @@ export const enUS = {
       web: "Web",
     },
     deploymentPlatform: "Deployment platform",
+    serviceEdition: "Service edition",
     deploymentPlatforms: {
       cloudflare: "Cloudflare",
       docker: "Docker",
@@ -2344,6 +2358,7 @@ export const enUS = {
     copyFailed: "Copy failed. Check clipboard permissions and try again.",
     copyFieldLabel: "Field",
     copyValueLabel: "Value",
+    clientAheadOfCloudInstance: "This client is newer than the connected EdgeEver Cloud instance. Server updates roll out automatically—please check back shortly.",
     clientAheadOfInstanceByPlatform: {
       cloudflare: "This client is newer than the connected cloud instance. You can wait for the daily automatic instance update, or run the Update deployed EdgeEver workflow.",
       docker: "This client is newer than the connected cloud instance. You can wait for the daily automatic instance update, or run ./update.sh in the install directory (default ~/edgeever).",
@@ -3138,6 +3153,9 @@ export const enUS = {
         "Image exported, but none of the {{total}} note images could be included.",
     },
     imageShare: {
+      scope: "Export range",
+      selectionOnly: "Selection only",
+      wholeNote: "Entire note",
       title: "Share as image",
       description: "Generate a beautiful share card with customizable themes, typography, and layout.",
       previewAlt: "Note image share preview",
@@ -3605,6 +3623,7 @@ export const enUS = {
     deleteCodeBlock: "Delete code block",
     deleteCodeBlockConfirmTitle: "Delete code block?",
     deleteCodeBlockConfirmDescription: "Only the selected code block will be deleted. Adjacent code blocks and other note content will be kept.",
+    insertBlankLineBetweenCodeBlocks: "Insert a blank line between code blocks",
     codeCopied: "Copied",
     codeCopyFailed: "Copy failed",
     codeLanguage: "Code language",

@@ -137,12 +137,6 @@ class EdgeEverDownloadsModule : Module() {
       } finally {
         prepared.cleanup()
       }
-
-      val error = lastError
-      if (error is CodedException) {
-        throw error
-      }
-      throw DownloadsWriteException(error?.message ?: "Failed to save file to MediaStore", error)
     }
   }
 }

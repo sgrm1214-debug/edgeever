@@ -33,6 +33,17 @@ struct MobileSession: Codable, Equatable, Sendable {
     /// Persisted so a cold start of a restricted (recovery-code) session still lands
     /// on the forced rebind screen. Optional for backward-compatible decoding.
     var mfaRebindRequired: Bool?
+    var cloud: CloudInstanceInfo?
+    var readOnly: Bool?
+    var publicSharingEnabled: Bool?
+    var storageQuotaBytes: Int?
+    var storageUsedBytes: Int?
+    /// Last observed `X-EdgeEver-Cloud-Entitlement` header for cross-device subscription sync.
+    var entitlementFingerprint: String?
+
+    var isCloudSession: Bool {
+        cloud != nil || CloudAccountService.isManagedCloudOrigin(baseUrl)
+    }
 }
 
 struct InstanceStorageDiagnostics: Codable, Equatable, Sendable {

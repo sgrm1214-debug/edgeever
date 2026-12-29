@@ -1,5 +1,6 @@
 import type { Dispatch, ReactNode, SetStateAction } from "react";
-import type { QueryClient } from "@tanstack/react-query";
+import { useQuery, type QueryClient } from "@tanstack/react-query";
+import { getWorkspaceSession } from "@/lib/api";
 import { useTranslation } from "react-i18next";
 import {
   markdownToDoc,
@@ -190,7 +191,15 @@ export const WorkspaceEditorSurface = ({
   onEditorMemoNotebookChanged,
 }: WorkspaceEditorSurfaceProps) => {
   const { t, i18n } = useTranslation();
-  const isReadOnlyStructuredNote = Boolean(selectedMemo && (memoView === "trash" || memoView === "shared" || selectedMemo.isDeleted));
+  const authSessionQuery = useQuery<{ readOnly?: boolean }>({
+    queryKey: ["auth", "session"],
+    queryFn: getWorkspaceSession,
+    enabled: false,
+  });
+  const instanceReadOnly = (authSessionQuery.data ?? queryClient.getQueryData<{ readOnly?: boolean }>(["auth", "session"]))?.readOnly === true;
+  const isReadOnlyStructuredNote = Boolean(
+    selectedMemo && (memoView === "trash" || memoView === "shared" || selectedMemo.isDeleted || instanceReadOnly),
+  );
 
   const beforeCompanionApply = async () => {
     const { assertCompanionChangesSynced } = await import("@/lib/companion-actions");
@@ -204,16 +213,28 @@ export const WorkspaceEditorSurface = ({
     }
   };
 
-  const handleStructuredMemoSaved = async (memo: MemoDetail) => {
-    const movedNotebook = Boolean(selectedMemo && memo.id === selectedMemo.id && memo.notebookId !== selectedMemo.notebookId);
+  const syncSavedMemo = async (
+    memo: MemoDetail,
+    options?: {
+      optimisticNotebookCounts?: boolean;
+      beforeInvalidate?: () => Promise<void>;
+      extraInvalidations?: Array<Promise<unknown>>;
+    },
+  ) => {
     await putLocalMemo(localDataScope, memo);
-    cacheMemoDetail(queryClient, memo, memoView);
-    updateMemoSummaryInLists(queryClient, memoToSummary(memo));
-    if (movedNotebook) onEditorMemoNotebookChanged({ id: memo.id, notebookId: memo.notebookId });
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["memos"], refetchType: "inactive" }),
-      queryClient.invalidateQueries({ queryKey: ["notebooks"], refetchType: "inactive" }),
-    ]);
+    const movedNotebook = applySavedMemoToWorkspaceCache({
+      queryClient,
+      memo,
+      previousMemo: selectedMemo,
+      optimisticNotebookCounts: options?.optimisticNotebookCounts,
+      memoView,
+      onNotebookMoved: onEditorMemoNotebookChanged,
+    });
+    await options?.beforeInvalidate?.();
+    await invalidateSavedMemoWorkspaceQueries(queryClient, {
+      movedNotebook,
+      extraInvalidations: options?.extraInvalidations,
+    });
   };
 
   return (
@@ -400,16 +421,14 @@ export const WorkspaceEditorSurface = ({
           imageCompressionEnabled={imageCompressionEnabled}
           selectionActionBar={memoSelectionActionBar}
           onBackToList={onBackToListFromRichEditor}
-          onSaved={async (memo) => {
-            const movedNotebook = Boolean(selectedMemo && memo.id === selectedMemo.id && memo.notebookId !== selectedMemo.notebookId);
-            await putLocalMemo(localDataScope, memo);
-            cacheMemoDetail(queryClient, memo, memoView);
-            updateMemoSummaryInLists(queryClient, memoToSummary(memo));
-            if (movedNotebook) onEditorMemoNotebookChanged({ id: memo.id, notebookId: memo.notebookId });
-            if (memo.rowPage && memo.title !== selectedMemo?.title) await onRunQueuedSync();
-            await Promise.all([
-              queryClient.invalidateQueries({ queryKey: ["memos"], refetchType: "inactive" }),
-              ...(search.trim()
+          onSaved={(memo) =>
+            syncSavedMemo(memo, {
+              // Desktop sync may have already counted this move while its PATCH was in flight.
+              optimisticNotebookCounts: !window.edgeeverDesktop?.isAvailable,
+              beforeInvalidate: async () => {
+                if (memo.rowPage && memo.title !== selectedMemo?.title) await onRunQueuedSync();
+              },
+              extraInvalidations: search.trim()
                 ? [
                     queryClient.invalidateQueries({
                       queryKey: [

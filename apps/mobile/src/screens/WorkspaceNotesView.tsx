@@ -8,8 +8,6 @@ import { ActivityIndicator, Check, ChevronDown, ChevronLeft, LayoutTemplate, Mor
 import { NotebookAppearanceBadge } from "../components/NotebookAppearanceBadge";
 import { Pressable, Text, TextInput } from "../components/LocalizedText";
 import { resolveMobileNotebookPresentation } from "../lib/mobile-notebook-appearance";
-import { resolveMobileMemoTypePresentation, type MobileMemoTypeKind } from "../lib/mobile-memo-type";
-import { resolveMobileMemoListTags } from "../lib/mobile-tags";
 import type { MobileBootstrapProgress } from "../lib/local-mirror";
 import { useMobileLocale, getMobileCatalog } from "../lib/mobile-locale";
 import { useMobileTheme } from "../lib/mobile-theme";
@@ -319,7 +317,6 @@ export const NotesView = ({
       isLoadingMore={isLoadingMore}
       isRefreshing={isRefreshing}
       listDensity={memoListDensity}
-      selectedTag={selectedTag}
       sortMode={memoView === "trash" ? "updated-desc" : memoSortMode}
       memos={memos}
       onMemoLongPress={onMemoLongPress}
@@ -346,7 +343,6 @@ const MemoList = ({
   isLoadingMore = false,
   isRefreshing,
   listDensity,
-  selectedTag = null,
   sortMode,
   memos,
   onMemoLongPress,
@@ -367,7 +363,6 @@ const MemoList = ({
   isLoadingMore?: boolean;
   isRefreshing: boolean;
   listDensity: MobileMemoListDensity;
-  selectedTag?: string | null;
   sortMode: MemoSortMode;
   memos: MemoSummary[];
   onMemoLongPress?: (memo: MemoSummary) => void;
@@ -447,7 +442,6 @@ const MemoList = ({
           <MemoCard
             memo={item}
             listDensity={listDensity}
-            selectedTag={selectedTag}
             sortMode={sortMode}
             onLongPress={!selectionMode && onMemoLongPress ? () => onMemoLongPress(item) : undefined}
             onPress={() => onMemoPress(item.id)}
@@ -534,7 +528,6 @@ const MobileFilterButton = ({ active, icon, label, onPress }: { active: boolean;
 const MemoCard = memo(function MemoCard({
   listDensity,
   memo,
-  selectedTag = null,
   sortMode,
   onLongPress,
   onPress,
@@ -543,7 +536,6 @@ const MemoCard = memo(function MemoCard({
 }: {
   listDensity: MobileMemoListDensity;
   memo: MemoSummary;
-  selectedTag?: string | null;
   sortMode: MemoSortMode;
   onLongPress?: () => void;
   onPress: () => void;
@@ -552,8 +544,6 @@ const MemoCard = memo(function MemoCard({
 }) {
   const { preference: localePreference, resolvedLocale } = useMobileLocale();
   const memoTitle = memo.title?.trim() || DEFAULT_MEMO_TITLE;
-  const memoType = resolveMobileMemoTypePresentation(memo, resolvedLocale);
-  const listTags = resolveMobileMemoListTags(memo.tags, { listDensity, selectedTag });
   const listTimestamp = getMemoListTimestamp(memo, sortMode);
   const listTimestampLabel = formatMemoPreviewDate(listTimestamp.value, localePreference);
   const listTimestampKind = listTimestamp.field === "createdAt"
@@ -620,21 +610,12 @@ const MemoCard = memo(function MemoCard({
             </Text>
           ) : null}
           <View style={[styles.memoMeta, listDensity === "compact" && styles.memoMetaCompact]}>
-            <Text numberOfLines={1} style={styles.memoDate}>{listTimestampKind} {listTimestampLabel}</Text>
-            {listTags.visibleTags.length > 0 ? (
-              <View style={styles.memoTagRow}>
-                {listTags.visibleTags.map((tag) => (
-                  <Text ellipsizeMode="tail" key={tag} numberOfLines={1} style={styles.tag}>
-                    #{tag}
-                  </Text>
-                ))}
-                {listTags.overflowCount > 0 ? (
-                  <Text numberOfLines={1} style={styles.memoTagOverflow}>
-                    +{listTags.overflowCount}
-                  </Text>
-                ) : null}
-              </View>
-            ) : null}
+            <Text style={styles.memoDate}>{listTimestampKind} {listTimestampLabel}</Text>
+            {memo.tags.slice(0, 3).map((tag) => (
+              <Text key={tag} style={styles.tag}>
+                #{tag}
+              </Text>
+            ))}
           </View>
         </Pressable>
       </View>
@@ -643,7 +624,6 @@ const MemoCard = memo(function MemoCard({
 }, (previous, next) =>
   previous.memo === next.memo &&
   previous.listDensity === next.listDensity &&
-  previous.selectedTag === next.selectedTag &&
   previous.sortMode === next.sortMode &&
   previous.selected === next.selected &&
   previous.selectionMode === next.selectionMode

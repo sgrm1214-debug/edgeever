@@ -1,17 +1,30 @@
 import { ApiRequestError } from "@edgeever/client/mobile";
 import { useMutation } from "@tanstack/react-query";
-import { KeyRound } from "../components/icons";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import {
   KeyboardAvoidingView,
   Modal,
   StyleSheet,
   View,
 } from "react-native";
+import { ActivityIndicator, ChevronRight, KeyRound, X } from "../components/icons";
 import { Pressable, Text, TextInput } from "../components/LocalizedText";
+import { getMobileCatalog, useMobileLocale, type MobileLocale } from "../lib/mobile-locale";
 import { resolveMobileThemeStyles, useMobileTheme, type MobileResolvedTheme } from "../lib/mobile-theme";
 import { useSession } from "../lib/session";
 import { TotpSettingsPanel } from "./TotpSettingsPanel";
+
+const SECURITY_SECTION_LABEL: Record<MobileLocale, string> = {
+  "zh-CN": "登录安全",
+  "zh-TW": "登入安全",
+  "en-US": "Sign-in security",
+  ja: "ログインセキュリティ",
+  es: "Seguridad de acceso",
+  de: "Anmeldesicherheit",
+  fr: "Sécurité de connexion",
+  pl: "Bezpieczeństwo logowania",
+  ru: "Безопасность входа",
+};
 
 export const AccountSecurityPanel = ({
   active,
@@ -20,34 +33,72 @@ export const AccountSecurityPanel = ({
 }) => {
   const { resolvedTheme } = useMobileTheme();
   refreshAccountSecurityThemeStyles(resolvedTheme);
+  const { resolvedLocale } = useMobileLocale();
+  const catalog = getMobileCatalog(resolvedLocale);
+  const copy = catalog.password;
+  const cancelLabel = catalog.common.cancel;
+  const sectionLabel = SECURITY_SECTION_LABEL[resolvedLocale] ?? SECURITY_SECTION_LABEL["en-US"];
   const { client } = useSession();
+
+  const [modalOpen, setModalOpen] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordChanged, setPasswordChanged] = useState(false);
+
+  const newPasswordRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const confirmPasswordRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   const passwordMutation = useMutation({
     mutationFn: async () => {
       if (!client) throw new Error("Client is not ready");
-      if (newPassword.length < 8) throw new Error("新密码至少需要 8 个字符。");
-      if (newPassword !== confirmPassword) throw new Error("两次输入的新密码不一致。");
+      if (newPassword.length < 8) throw new Error(copy.newPasswordTooShort);
+      if (newPassword !== confirmPassword) throw new Error(copy.passwordMismatch);
       return client.changePassword({ currentPassword, newPassword, confirmPassword });
     },
     onSuccess: () => {
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
+      setModalOpen(false);
+      setPasswordChanged(true);
     },
   });
 
+  const closeModal = () => {
+    if (passwordMutation.isPending) return;
+    setModalOpen(false);
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    passwordMutation.reset();
+  };
+
+  const openModal = () => {
+    setPasswordChanged(false);
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    passwordMutation.reset();
+    setModalOpen(true);
+  };
+
   useEffect(() => {
     if (!active) {
+      setModalOpen(false);
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setPasswordChanged(false);
       passwordMutation.reset();
     }
   }, [active]);
 
   const errorMessage = (error: unknown) => {
-    if (error instanceof ApiRequestError && error.code === "invalid_current_password") return "当前密码不正确。";
-    return error instanceof Error ? error.message : "操作失败，请稍后再试";
+    if (error instanceof ApiRequestError && error.code === "invalid_current_password") {
+      return copy.currentPasswordIncorrect;
+    }
+    return error instanceof Error ? error.message : copy.changeFailed;
   };
 
   const iconColor = resolvedTheme === "dark" ? "#dddddf" : "#363c44";
@@ -76,6 +127,11 @@ export const AccountSecurityPanel = ({
             <ChevronRight color="#94a3b8" size={17} />
           </Pressable>
         </View>
+        {passwordChanged ? (
+          <Text accessibilityLiveRegion="polite" style={styles.sectionFeedback}>
+            {copy.changed}
+          </Text>
+        ) : null}
       </View>
 
       <TotpSettingsPanel active={active} />
@@ -237,42 +293,6 @@ export const AccountSecurityPanel = ({
     </View>
   );
 };
-
-const Field = ({ help, label, onChangeText, placeholder, secure = true, value }: {
-  help?: string;
-  label: string;
-  onChangeText: (value: string) => void;
-  placeholder?: string;
-  secure?: boolean;
-  value: string;
-}) => (
-  <View style={styles.field}>
-    <Text style={styles.label}>{label}</Text>
-    <TextInput
-      autoCapitalize="none"
-      autoCorrect={false}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      placeholderTextColor="#94a3b8"
-      secureTextEntry={secure}
-      style={styles.input}
-      value={value}
-    />
-    {help ? <Text style={styles.help}>{help}</Text> : null}
-  </View>
-);
-
-const PrimaryButton = ({ disabled, label, onPress }: { disabled: boolean; label: string; onPress: () => void }) => (
-  <Pressable
-    accessibilityRole="button"
-    accessibilityState={{ disabled }}
-    disabled={disabled}
-    onPress={onPress}
-    style={({ pressed }) => [styles.primaryButton, disabled && styles.disabled, pressed && !disabled ? styles.pressed : null]}
-  >
-    <Text style={styles.primaryButtonText}>{label}</Text>
-  </Pressable>
-);
 
 const baseAccountSecurityStyles = StyleSheet.create({
   root: { gap: 20 },

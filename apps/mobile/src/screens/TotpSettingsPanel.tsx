@@ -14,7 +14,6 @@ import {
   TotpRecoveryCodesStep,
   TotpSecondaryButton,
   TotpStepProgress,
-  TOTP_PRIMARY_COLOR,
   useTwoFactorCopy,
 } from "../components/TotpFlowParts";
 import { formatMobileCopy } from "../lib/mobile-locale";
@@ -77,7 +76,10 @@ export const TotpSettingsPanel = ({ active }: { active: boolean }) => {
   };
 
   useEffect(() => {
-    if (!active) resetFlow(null);
+    if (!active) {
+      resetFlow(null);
+      setSuccessKey(null);
+    }
   }, [active]);
 
   const reauth = (): TotpReauthInput => (useRecovery ? { password, recoveryCode } : { password, code });
@@ -216,7 +218,7 @@ export const TotpSettingsPanel = ({ active }: { active: boolean }) => {
     };
     return (
       <View style={styles.stack}>
-        {description ? <Text style={styles.help}>{description}</Text> : null}
+        {description ? <Text style={styles.modalDescription}>{description}</Text> : null}
         <TotpPasswordInput label={t.currentPassword} onChangeText={setPassword} value={password} />
         {current.kind === "enable" ? null : useRecovery ? (
           <>
@@ -236,15 +238,22 @@ export const TotpSettingsPanel = ({ active }: { active: boolean }) => {
     );
   };
 
-  const renderFlow = (current: Flow) => {
-    const steps = current.kind === "enable"
+  const renderFlowModal = () => {
+    if (!flow) return null;
+    const steps = flow.kind === "enable"
       ? [t.stepVerify, t.stepBind, t.stepCodes]
-      : current.kind === "rebind"
+      : flow.kind === "rebind"
         ? [t.stepVerify, t.stepBindNew, t.stepNewCodes]
-        : current.kind === "regenerate"
+        : flow.kind === "regenerate"
           ? [t.stepVerify, t.stepNewCodes]
           : null;
-    const title = current.kind === "enable" ? t.enable : current.kind === "rebind" ? t.rebind : current.kind === "regenerate" ? t.regenerate : t.disable;
+    const title = flow.kind === "enable"
+      ? t.enable
+      : flow.kind === "rebind"
+        ? t.rebind
+        : flow.kind === "regenerate"
+          ? t.regenerate
+          : t.disable;
 
     return (
       <Modal
@@ -318,44 +327,119 @@ export const TotpSettingsPanel = ({ active }: { active: boolean }) => {
               ) : null}
             </ScrollView>
           </View>
-        ) : null}
-        {current.step === "codes" && current.recoveryCodes ? (
-          <View style={styles.stack}>
-            <TotpRecoveryCodesStep
-              codes={current.recoveryCodes}
-              note={current.kind === "enable" ? t.enableNote : current.kind === "rebind" ? t.deleteOldEntry : undefined}
-              onSavedChange={setSaved}
-              saved={saved}
-            />
-            {errorView}
-            <TotpPrimaryButton
-              disabled={!saved}
-              label={current.kind === "enable" ? t.enableConfirm : current.kind === "rebind" ? t.rebindConfirm : t.replaceConfirm}
-              loading={confirmMutation.isPending}
-              onPress={() => confirmMutation.mutate(current)}
-            />
-            <TotpSecondaryButton disabled={busy} label={t.cancel} onPress={() => resetFlow(null)} />
-          </View>
-        ) : null}
-      </View>
+        </KeyboardAvoidingView>
+      </Modal>
     );
   };
 
+  const footnoteText = status.enabled
+    ? (unavailableKey
+        ? t[unavailableKey]
+        : formatMobileCopy(t.enabledSummary, {
+            date: status.enabledAt ? new Date(status.enabledAt).toLocaleDateString(locale) : "—",
+            count: status.recoveryCodesRemaining,
+          }))
+    : (unavailableKey ? t[unavailableKey] : t.description);
+
   return (
-    <View style={styles.content}>
-      {header}
-      {successKey && !flow ? <Text accessibilityLiveRegion="polite" style={styles.success}>{t[successKey]}</Text> : null}
-      {flow ? renderFlow(flow) : status.enabled ? (
-        <View style={styles.stack}>
-          <TotpSecondaryButton label={t.rebind} onPress={() => startFlow("rebind")} />
-          <TotpSecondaryButton label={t.regenerate} onPress={() => startFlow("regenerate")} />
-          <TotpSecondaryButton danger label={t.disable} onPress={() => startFlow("disable")} />
-        </View>
-      ) : unavailableKey ? (
-        <Text style={styles.notice}>{t[unavailableKey]}</Text>
-      ) : (
-        <TotpPrimaryButton label={t.enable} onPress={() => startFlow("enable")} />
-      )}
+    <View style={styles.sectionBlock}>
+      <View style={styles.sectionHeaderRow}>
+        <Text style={styles.sectionEyebrow}>{t.title}</Text>
+        {status.enabled ? (
+          <View style={styles.statusPill}>
+            <View style={[styles.statusDot, { backgroundColor: statusDotColor }]} />
+            <Text style={styles.statusPillText}>{t.statusOn}</Text>
+          </View>
+        ) : (
+          <Text style={styles.statusOffText}>{t.statusOff}</Text>
+        )}
+      </View>
+      <View style={styles.groupedCard}>
+        {status.enabled ? (
+          unavailableKey ? (
+            <View style={styles.noticeRow}>
+              <View style={styles.iconTile}>
+                <ShieldCheck color={iconColor} size={16} />
+              </View>
+              <Text style={styles.noticeText}>{t[unavailableKey]}</Text>
+            </View>
+          ) : (
+            <>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => startFlow("rebind")}
+                style={({ pressed }) => [styles.listRow, pressed && styles.pressed]}
+              >
+                <View style={styles.rowLeft}>
+                  <View style={styles.iconTile}>
+                    <RefreshCw color={iconColor} size={15} />
+                  </View>
+                  <Text style={styles.rowTitle}>{t.rebind}</Text>
+                </View>
+                <ChevronRight color={chevronColor} size={17} />
+              </Pressable>
+              <View style={styles.insetDivider} />
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => startFlow("regenerate")}
+                style={({ pressed }) => [styles.listRow, pressed && styles.pressed]}
+              >
+                <View style={styles.rowLeft}>
+                  <View style={styles.iconTile}>
+                    <RotateCcw color={iconColor} size={15} />
+                  </View>
+                  <Text style={styles.rowTitle}>{t.regenerate}</Text>
+                </View>
+                <ChevronRight color={chevronColor} size={17} />
+              </Pressable>
+              <View style={styles.insetDivider} />
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => startFlow("disable")}
+                style={({ pressed }) => [styles.listRow, pressed && styles.pressed]}
+              >
+                <View style={styles.rowLeft}>
+                  <View style={styles.dangerIconTile}>
+                    <X color={dangerColor} size={16} />
+                  </View>
+                  <Text style={styles.dangerRowTitle}>{t.disable}</Text>
+                </View>
+                <ChevronRight color={chevronColor} size={17} />
+              </Pressable>
+            </>
+          )
+        ) : unavailableKey ? (
+          <View style={styles.noticeRow}>
+            <View style={styles.iconTile}>
+              <ShieldCheck color={iconColor} size={16} />
+            </View>
+            <Text style={styles.noticeText}>{t[unavailableKey]}</Text>
+          </View>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => startFlow("enable")}
+            style={({ pressed }) => [styles.listRow, pressed && styles.pressed]}
+          >
+            <View style={styles.rowLeft}>
+              <View style={styles.iconTile}>
+                <ShieldCheck color={iconColor} size={16} />
+              </View>
+              <Text style={styles.rowTitle}>{t.enable}</Text>
+            </View>
+            <ChevronRight color={chevronColor} size={17} />
+          </Pressable>
+        )}
+      </View>
+      {!unavailableKey || (successKey && !flow) ? (
+        <Text style={styles.sectionFootnote}>
+          {successKey && !flow ? (
+            <Text style={styles.feedbackInlineOk}>{t[successKey]}{!unavailableKey ? " · " : ""}</Text>
+          ) : null}
+          {!unavailableKey ? footnoteText : null}
+        </Text>
+      ) : null}
+      {renderFlowModal()}
     </View>
   );
 };

@@ -24,10 +24,12 @@ import type {
 import { prefersChineseContent } from "@/lib/bilingual-content-locale";
 import { lazyWithRetry } from "@/lib/lazy-with-retry";
 import { putLocalMemo } from "@/lib/local-mirror";
-import { updateMemoSummaryInLists } from "@/lib/memo-list-cache";
 import type { EdgeEverPluginHost } from "@/lib/plugins/plugin-host";
 import type { EdgeEverRepository } from "@/lib/repository";
-import { cacheMemoDetail, memoToSummary } from "@/lib/workspace-memo-cache";
+import {
+  applySavedMemoToWorkspaceCache,
+  invalidateSavedMemoWorkspaceQueries,
+} from "@/lib/workspace-memo-cache";
 import { EditorPane } from "@/lib/workspace-panes";
 import type { WorkspaceRefreshMode } from "@/lib/workspace-refresh";
 
@@ -237,6 +239,8 @@ export const WorkspaceEditorSurface = ({
     });
   };
 
+  const handleStructuredMemoSaved = (memo: MemoDetail) => syncSavedMemo(memo);
+
   return (
     <EditorPaneErrorBoundary
       resetKey={selectedMemo?.id ?? selectedMemoId}
@@ -387,7 +391,7 @@ export const WorkspaceEditorSurface = ({
           noteProse={noteProse}
           mobileDefaultEditMemoId={createdMemoEditId}
           isTrashView={memoView === "trash"}
-          readOnly={memoView === "shared"}
+          readOnly={memoView === "shared" || instanceReadOnly}
           sharedOwnerLabel={
             memoView === "shared" && selectedMemo && "owner" in selectedMemo
               ? ((selectedMemo as { owner: { username: string; displayName: string | null } }).owner.displayName ||
@@ -445,10 +449,9 @@ export const WorkspaceEditorSurface = ({
                       refetchType: "active",
                     }),
                   ]
-                : []),
-              queryClient.invalidateQueries({ queryKey: ["notebooks"], refetchType: "inactive" }),
-            ]);
-          }}
+                : [],
+            })
+          }
           onDeleted={async (memoId) => {
             onDeleteMemo(memoId);
           }}

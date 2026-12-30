@@ -324,7 +324,7 @@ export const TotpPrimaryButton = ({
       pressed && !disabled ? totpStyles.pressed : null,
     ]}
   >
-    {loading ? <ActivityIndicator color={danger ? "#be123c" : "#ffffff"} /> : (
+    {loading ? <ActivityIndicator color="#ffffff" /> : (
       <Text style={danger ? totpStyles.dangerButtonText : totpStyles.primaryButtonText}>{label}</Text>
     )}
   </Pressable>
@@ -365,7 +365,7 @@ const baseTotpFlowStyles = StyleSheet.create({
   progressLabelRow: { alignItems: "center", flexDirection: "row", gap: 6 },
   progressDot: { alignItems: "center", backgroundColor: "#f1f5f9", borderRadius: 999, height: 18, justifyContent: "center", width: 18 },
   progressDotActive: { backgroundColor: TOTP_PRIMARY_COLOR },
-  progressDotText: { color: "#64748b", fontSize: 10, fontWeight: "800" },
+  progressDotText: { color: "#64748b", fontSize: 10, fontWeight: "700" },
   progressDotTextActive: { color: "#ffffff" },
   progressLabel: { color: "#64748b", flex: 1, fontSize: 11, fontWeight: "500" },
   progressLabelActive: { color: "#2a3037", fontWeight: "700" },
@@ -374,7 +374,7 @@ const baseTotpFlowStyles = StyleSheet.create({
   qrCard: { backgroundColor: "#ffffff", borderColor: "#e2e8f0", borderRadius: 12, borderWidth: 1, padding: 10 },
   manualKey: { color: "#2a3037", fontFamily: "monospace", fontSize: 17, fontWeight: "700", letterSpacing: 1, lineHeight: 26 },
   keyFooter: { alignItems: "center", flexDirection: "row", gap: 10 },
-  warning: { alignItems: "flex-start", backgroundColor: "#fffbeb", borderColor: "#fde68a", borderRadius: 10, borderWidth: 1, flexDirection: "row", gap: 8, padding: 12 },
+  warning: { alignItems: "flex-start", backgroundColor: "#fffbeb", borderColor: "#fde68a", borderRadius: 12, borderWidth: 1, flexDirection: "row", gap: 8, padding: 12 },
   warningText: { color: "#92400e", fontSize: 12, lineHeight: 18 },
   codesGrid: { backgroundColor: "#f8fafc", borderColor: "#e2e8f0", borderRadius: 12, borderWidth: 1, flexDirection: "row", flexWrap: "wrap", padding: 8 },
   codeCell: { color: "#2a3037", fontFamily: "monospace", fontSize: 14, fontWeight: "600", paddingHorizontal: 6, paddingVertical: 7, textAlign: "center", width: "50%" },
@@ -385,11 +385,11 @@ const baseTotpFlowStyles = StyleSheet.create({
   primaryButtonText: { color: "#ffffff", fontSize: 14, fontWeight: "600" },
   secondaryButton: { alignItems: "center", backgroundColor: "#f1f5f9", borderColor: "#e2e8f0", borderRadius: 12, borderWidth: 1, flexDirection: "row", gap: 6, justifyContent: "center", minHeight: 44, paddingHorizontal: 14 },
   secondaryButtonSmall: { alignItems: "center", backgroundColor: "#ffffff", borderColor: "#cbd5e1", borderRadius: 8, borderWidth: 1, flexDirection: "row", gap: 5, minHeight: 34, paddingHorizontal: 10 },
-  secondaryButtonText: { color: "#334155", fontSize: 13, fontWeight: "700" },
-  dangerButton: { alignItems: "center", backgroundColor: "#fff1f2", borderColor: "#fecdd3", borderRadius: 10, borderWidth: 1, justifyContent: "center", minHeight: 48, paddingHorizontal: 16 },
-  dangerButtonText: { color: "#be123c", fontSize: 14, fontWeight: "800" },
+  secondaryButtonText: { color: "#334155", fontSize: 13, fontWeight: "600" },
+  dangerButton: { alignItems: "center", backgroundColor: "#e11d48", borderRadius: 12, justifyContent: "center", minHeight: 46, paddingHorizontal: 16 },
+  dangerButtonText: { color: "#ffffff", fontSize: 14, fontWeight: "600" },
   linkButton: { alignSelf: "flex-start", minHeight: 32, justifyContent: "center" },
-  linkText: { color: TOTP_PRIMARY_COLOR, fontSize: 13, fontWeight: "700" },
+  linkText: { color: TOTP_PRIMARY_COLOR, fontSize: 13, fontWeight: "600" },
   disabled: { opacity: 0.45 },
   pressed: { opacity: 0.82 },
 });

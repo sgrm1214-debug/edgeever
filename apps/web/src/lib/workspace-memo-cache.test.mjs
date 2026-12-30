@@ -2,8 +2,11 @@ import { describe, expect, test } from "bun:test";
 import { QueryClient } from "@tanstack/react-query";
 import {
   applyMemoRemovalToCache,
+  applySavedMemoToWorkspaceCache,
   clearTrashMemoLists,
   evictIdleMemoDetails,
+  invalidateSavedMemoWorkspaceQueries,
+  moveNotebookMemoCount,
   restoreMemoRemovalCache,
   restoreTrashClearCache,
   snapshotMemoRemovalCache,

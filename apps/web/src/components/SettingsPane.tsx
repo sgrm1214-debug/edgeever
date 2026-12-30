@@ -40,7 +40,7 @@ import type { StartupNotebookSettingsProps } from "./settings/StartupNotebookSet
 import { PreferenceCard } from "./settings/PreferenceCard";
 import { SponsorSettingsLink } from "./settings/SponsorSettingsLink";
 import { ThemeToggle } from "./ThemeToggle";
-import type { AuthUser, CloudInstanceInfo } from "@edgeever/shared";
+import type { AuthSession, AuthUser, CloudInstanceInfo } from "@edgeever/shared";
 import { contentEnterMotion } from "@/lib/motion";
 import { useDeployedUpdateNotice } from "@/hooks/useDeployedUpdateNotice";
 import { ExecutionCenterButton } from "@/components/execution/ExecutionCenterButton";
@@ -349,7 +349,12 @@ export const SettingsPane = ({
           </SettingsGroup>
         );
       case "sharing":
-        return <ShareManagementCard userId={user?.id ?? null} onOpenMemo={onOpenMemo} />;
+        return (
+          <div className="grid gap-4">
+            {cloud && !demoMode ? <CloudShareDomainCard cloud={cloud} /> : null}
+            <ShareManagementCard userId={user?.id ?? null} onOpenMemo={onOpenMemo} />
+          </div>
+        );
       case "ai":
         return (
           <SettingsGroup>

@@ -785,6 +785,7 @@ export const registerDesktopMainIpc = async ({
     stopBackgroundTimers: () => {
       if (backupCheckTimer) clearInterval(backupCheckTimer);
       if (attachmentWritebackTimer) clearInterval(attachmentWritebackTimer);
+      cloudOAuth.dispose();
       attachmentSessionActive = false;
       attachmentWriteback?.suspend();
     },

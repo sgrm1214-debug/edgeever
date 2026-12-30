@@ -28,6 +28,8 @@ import {
 import { NotebookAppearanceBadge } from "../components/NotebookAppearanceBadge";
 import { Pressable, Text, TextInput } from "../components/LocalizedText";
 import { resolveMobileNotebookPresentation } from "../lib/mobile-notebook-appearance";
+import { resolveMobileMemoTypePresentation, type MobileMemoTypeKind } from "../lib/mobile-memo-type";
+import { resolveMobileMemoListTags } from "../lib/mobile-tags";
 import type { MobileBootstrapProgress } from "../lib/local-mirror";
 import { useMobileLocale, getMobileCatalog } from "../lib/mobile-locale";
 import { useMobileTheme } from "../lib/mobile-theme";
@@ -361,6 +363,7 @@ export const NotesView = ({
       isLoadingMore={isLoadingMore}
       isRefreshing={isRefreshing}
       listDensity={memoListDensity}
+      selectedTag={selectedTag}
       sortMode={memoView === "trash" ? "updated-desc" : memoSortMode}
       memos={memos}
       onMemoLongPress={onMemoLongPress}
@@ -387,6 +390,7 @@ const MemoList = ({
   isLoadingMore = false,
   isRefreshing,
   listDensity,
+  selectedTag = null,
   sortMode,
   memos,
   onMemoLongPress,
@@ -407,6 +411,7 @@ const MemoList = ({
   isLoadingMore?: boolean;
   isRefreshing: boolean;
   listDensity: MobileMemoListDensity;
+  selectedTag?: string | null;
   sortMode: MemoSortMode;
   memos: MemoSummary[];
   onMemoLongPress?: (memo: MemoSummary) => void;
@@ -581,6 +586,26 @@ const MobileFilterButton = ({ active, icon, label, onPress }: { active: boolean;
   </Pressable>
 );
 
+const renderMemoTypeIcon = (kind: MobileMemoTypeKind) => {
+  const iconProps = { color: "#475569", size: 11 };
+  switch (kind) {
+    case "mind-map":
+      return <GitBranch {...iconProps} />;
+    case "flowchart":
+      return <Workflow {...iconProps} />;
+    case "architecture":
+      return <Layers {...iconProps} />;
+    case "table":
+      return <Table2 {...iconProps} />;
+    case "poster":
+      return <ImageIcon {...iconProps} />;
+    case "whiteboard":
+      return <PenTool {...iconProps} />;
+    case "infographic":
+      return <PieChart {...iconProps} />;
+  }
+};
+
 const MemoCard = memo(function MemoCard({
   listDensity,
   memo,
@@ -604,6 +629,8 @@ const MemoCard = memo(function MemoCard({
 }) {
   const { preference: localePreference, resolvedLocale } = useMobileLocale();
   const memoTitle = memo.title?.trim() || DEFAULT_MEMO_TITLE;
+  const memoType = resolveMobileMemoTypePresentation(memo, resolvedLocale);
+  const listTags = resolveMobileMemoListTags(memo.tags, { listDensity, selectedTag });
   const listTimestamp = getMemoListTimestamp(memo, sortMode);
   const listTimestampText = formatMemoListTimestampText(
     listTimestamp,
@@ -641,7 +668,7 @@ const MemoCard = memo(function MemoCard({
         ) : null}
         <Pressable
           accessibilityHint={selectionMode ? undefined : getMobileCatalog(resolvedLocale).mobile.notes.selectHint}
-          accessibilityLabel={memoTitle}
+          accessibilityLabel={memoType ? `${memoTitle}, ${memoType.label}` : memoTitle}
           accessibilityRole="button"
           delayLongPress={520}
           onLongPress={onLongPress ? () => {
@@ -664,11 +691,38 @@ const MemoCard = memo(function MemoCard({
             <Text numberOfLines={1} style={styles.memoTitle}>
               {memoTitle}
             </Text>
+            {memoType ? (
+              <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.memoTypeBadge}>
+                {renderMemoTypeIcon(memoType.kind)}
+                <Text numberOfLines={1} style={styles.memoTypeBadgeText}>
+                  {memoType.label}
+                </Text>
+              </View>
+            ) : null}
           </View>
           {listDensity === "preview" ? (
-            <Text numberOfLines={2} style={styles.memoExcerpt}>
-              {memo.excerpt || "空笔记"}
-            </Text>
+            memoType ? (
+              memoType.countsText ? (
+                <View style={styles.memoStructuredPreview}>
+                  <Text numberOfLines={1} style={styles.memoStructuredPreviewMeta}>
+                    {memoType.countsText}
+                  </Text>
+                  {memoType.detailText ? (
+                    <Text numberOfLines={1} style={styles.memoStructuredPreviewDetail}>
+                      {memoType.detailText}
+                    </Text>
+                  ) : null}
+                </View>
+              ) : (
+                <Text numberOfLines={2} style={styles.memoExcerpt}>
+                  {memoType.fallbackPreviewText}
+                </Text>
+              )
+            ) : (
+              <Text numberOfLines={2} style={styles.memoExcerpt}>
+                {memo.excerpt || "空笔记"}
+              </Text>
+            )
           ) : null}
           <View style={[styles.memoMeta, listDensity === "compact" && styles.memoMetaCompact]}>
             <Text numberOfLines={1} style={styles.memoDate}>{listTimestampText}</Text>

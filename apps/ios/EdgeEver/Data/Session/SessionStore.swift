@@ -89,6 +89,20 @@ final class SessionStore {
         return .signedIn
     }
 
+    /// Completes sign-in using a PKCE-exchanged cloud bearer session token.
+    func signInWithCloudToken(baseUrl: String, sessionToken: String) async throws {
+        lastError = nil
+        let url = try EdgeEverURLNormalizer.normalizeInstanceURL(baseUrl)
+        let trimmedToken = sessionToken.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedToken.isEmpty else {
+            throw APIError(status: 400, code: "missing_session_token", message: "Sign-in did not return a session token.")
+        }
+        await client.update(baseURL: url, token: trimmedToken)
+        var auth = try await client.getSession()
+        auth.sessionToken = trimmedToken
+        try await finishSignIn(url: url, auth: auth)
+    }
+
     /// Second login step. Exactly one of `code` / `recoveryCode` must be set.
     func completeMfaSignIn(_ pending: PendingMfaLogin, code: String?, recoveryCode: String?) async throws {
         lastError = nil

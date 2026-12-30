@@ -24,8 +24,8 @@ import { handleCloudBillingLinkClick } from "@/lib/cloud-billing-handoff";
 import { isMobileAppShell, resolveBillingLink } from "@/lib/cloud-tier";
 import { copyTextToClipboard } from "@/lib/clipboard";
 
-export const getPublicNotebookShareUrl = (token: string, slug?: string | null) =>
-  `${(getConfiguredDesktopApiBaseUrl() || window.location.origin).replace(/\/$/, "")}${slug ? `/s/${encodeURIComponent(slug)}` : `/share/notebook/${encodeURIComponent(token)}`}`;
+export const getPublicNotebookShareUrl = (token: string, slug?: string | null, originOverride?: string | null) =>
+  `${(originOverride?.trim() || getConfiguredDesktopApiBaseUrl() || window.location.origin).replace(/\/$/, "")}${slug ? `/s/${encodeURIComponent(slug)}` : `/share/notebook/${encodeURIComponent(token)}`}`;
 
 export const ShareNotebookDialog = ({
   notebookId,
@@ -70,7 +70,7 @@ export const ShareNotebookDialog = ({
   const query = useQuery({
     queryKey,
     queryFn: () => api.getNotebookShare(notebookId),
-    enabled: open && activeTab === "public" && !demoMode,
+    enabled: open && activeTab === "public" && !demoMode && !publicSharingDisabled,
     retry: false,
     gcTime: 0,
     refetchOnMount: "always",
@@ -121,7 +121,7 @@ export const ShareNotebookDialog = ({
 
   const revealedPassword = share?.passwordProtected ? share.password ?? "" : "";
 
-  const shareUrl = share ? getPublicNotebookShareUrl(share.token, share.siteSlug) : "";
+  const shareUrl = share ? getPublicNotebookShareUrl(share.token, share.siteSlug, publicShareOrigin) : "";
   const sitePath = `/notebooks/${encodeURIComponent(notebookId)}/site`;
   const busy = query.isFetching || create.isPending || revoke.isPending || passwordMutation.isPending;
   const failed = query.isError || create.isError || revoke.isError || passwordMutation.isError;

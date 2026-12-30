@@ -3,11 +3,13 @@ import Pow
 
 struct LoginView: View {
     @Environment(AppEnvironment.self) private var env
+    @State private var showSelfHostedForm = false
     @State private var baseUrl = ""
     @State private var username = ""
     @State private var password = ""
     @State private var error: String?
     @State private var submitting = false
+    @State private var oauthBusyProvider: CloudOAuthProvider?
     @State private var showHTTPWarning = false
     @State private var pendingHTTPLogin = false
     @State private var loginShake = 0
@@ -56,7 +58,9 @@ struct LoginView: View {
                             Text("EdgeEver")
                                 .font(.system(size: 22, weight: .heavy))
                                 .foregroundStyle(AppTheme.title)
-                            Text(env.preferences.t("连接你的自托管笔记空间", en: "Connect your self-hosted notes", ja: "セルフホストのノート空間に接続", pl: "Połącz się ze swoimi samodzielnie hostowanymi notatkami"))
+                            Text(showSelfHostedForm
+                                ? env.preferences.t("连接你的自托管笔记空间", en: "Connect your self-hosted notes", ja: "セルフホストのノート空間に接続", pl: "Połącz się ze swoimi samodzielnie hostowanymi notatkami")
+                                : env.preferences.t("AI 原生开源笔记与个人知识库", en: "AI-native open-source notes & knowledge base", ja: "AI ネイティブのオープンソースノート", pl: "Otwarte notatki i baza wiedzy z AI"))
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(AppTheme.secondary)
                         }
@@ -65,6 +69,8 @@ struct LoginView: View {
 
                     if let pendingMfa {
                         mfaStep(pendingMfa)
+                    } else if !showSelfHostedForm {
+                        cloudOAuthStep
                     } else {
                         passwordStep
                     }
@@ -188,6 +194,29 @@ struct LoginView: View {
 
     @ViewBuilder
     private var passwordStep: some View {
+                    HStack {
+                        Button {
+                            error = nil
+                            withAnimation(Motion.chip) {
+                                showSelfHostedForm = false
+                            }
+                        } label: {
+                            HStack(spacing: 4) {
+                                Image(systemName: "chevron.left")
+                                    .font(.system(size: 12, weight: .semibold))
+                                Text(env.preferences.t("返回快捷登录", en: "Back to quick sign-in", ja: "クイックログインに戻る", pl: "Wróć do szybkiego logowania"))
+                                    .font(.system(size: 13, weight: .medium))
+                            }
+                            .foregroundStyle(AppTheme.secondary)
+                        }
+                        .buttonStyle(.plain)
+                        Spacer()
+                        Text(env.preferences.t("自托管实例", en: "Self-hosted", ja: "セルフホスト", pl: "Własny serwer"))
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(AppTheme.muted)
+                    }
+                    .padding(.bottom, 16)
+
                     field(
                         env.preferences.t("实例地址", en: "Instance URL", ja: "インスタンス URL", pl: "Adres URL instancji"),
                         placeholder: EdgeEverPublicDemo.instanceURLString,
